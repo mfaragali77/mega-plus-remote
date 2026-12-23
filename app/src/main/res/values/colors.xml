@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="screen_bg">#0F1013</color>
+    <color name="remote_top">#2F3136</color>
+    <color name="remote_mid">#232428</color>
+    <color name="remote_bot">#191A1D</color>
+    <color name="remote_border">#3C3F46</color>
+
+    <color name="btn_dark">#2B2C30</color>
+    <color name="btn_dark_pressed">#18191C</color>
+    <color name="btn_stroke">#45474E</color>
+
+    <color name="btn_power_red">#D44149</color>
+    <color name="btn_power_red_pressed">#A52D34</color>
+
+    <color name="btn_color_red">#D1474F</color>
+    <color name="btn_color_green">#49A96E</color>
+    <color name="btn_color_yellow">#F3DA4D</color>
+    <color name="btn_color_blue">#4E93DE</color>
+
+    <color name="text_white">#F2F3F5</color>
+    <color name="text_muted">#A6A9B0</color>
+    <color name="text_dark">#18191C</color>
+    <color name="badge_bg">#1D1E22</color>
+</resources>

@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/screen_bg"
+    android:paddingHorizontal="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="10dp">
+
+    <!-- Top status & settings bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginBottom="6dp">
+
+        <View
+            android:id="@+id/irLedDot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/bg_led_green" />
+
+        <TextView
+            android:id="@+id/tvIrStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="IR جاهز"
+            android:textColor="@color/text_muted"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/tvLastAction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#9AA0AA"
+            android:textSize="11sp"
+            android:layout_marginEnd="10dp"
+            android:text="اضغط مطولاً لتعديل الكود" />
+
+        <TextView
+            android:id="@+id/btnSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:paddingHorizontal="10dp"
+            android:gravity="center"
+            android:text="الإعدادات"
+            android:textColor="@color/text_white"
+            android:textSize="11.5sp"
+            android:background="@drawable/bg_btn_pill" />
+    </LinearLayout>
+
+    <!-- Scrollable remote shell -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- Physical remote body replica -->
+            <LinearLayout
+                android:layout_width="270dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_remote_body"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="18dp"
+                android:layoutDirection="ltr">
+
+                <!-- 1. Power & MUTE -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="10dp">
+
+                    <ImageButton
+                        android:id="@+id/btnPower"
+                        android:layout_width="60dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_btn_power"
+                        android:src="@drawable/ic_power"
+                        android:scaleType="centerInside"
+                        android:contentDescription="Power" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/btnMute"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="60dp"
+                        android:layout_height="match_parent"
+                        android:text="MUTE"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- 2. Color Row (Red, Green, Yellow, Blue RADIO) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <View
+                        android:id="@+id/btnRed"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/bg_btn_red"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <View
+                        android:id="@+id/btnGreen"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/bg_btn_green"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <View
+                        android:id="@+id/btnYellow"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/bg_btn_yellow"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <TextView
+                        android:id="@+id/btnRadio"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_blue"
+                        android:text="RADIO"
+                        android:textColor="@color/text_white"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <!-- 3. Media Row 1: << | >> | KODI | YouTube -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/btnRewind"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="◀◀" />
+
+                    <TextView
+                        android:id="@+id/btnFf"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="▶▶" />
+
+                    <TextView
+                        android:id="@+id/btnKodi"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="K◆DI"
+                        android:textSize="9.5sp" />
+
+                    <FrameLayout
+                        android:id="@+id/btnYoutube"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="4dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_youtube_pill"
+                            android:gravity="center"
+                            android:text="YouTube"
+                            android:textColor="@color/text_dark"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- 4. Media Row 2: >|| | ■ | ● | PVR -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/btnPlayPause"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="▶❚❚" />
+
+                    <TextView
+                        android:id="@+id/btnStop"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="■" />
+
+                    <TextView
+                        android:id="@+id/btnRecord"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="●"
+                        android:textColor="#F87171" />
+
+                    <TextView
+                        android:id="@+id/btnPvr"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="PVR"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <!-- 5. Info Row: EPG | INFO | SUBT | AUDIO -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/btnEpg"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="EPG"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnInfo"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="INFO"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnSubt"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:text="SUBT"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnAudio"
+                        style="@style/RemoteBtnBase"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="AUDIO"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+                <!-- 6. Navigation D-Pad with 4 Corner Round Buttons -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="176dp"
+                    android:layout_marginBottom="14dp">
+
+                    <!-- Corner buttons -->
+                    <TextView
+                        android:id="@+id/btnAndroid"
+                        style="@style/RemoteRoundSmall"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="top|start"
+                        android:text="🤖"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnDvb"
+                        style="@style/RemoteRoundSmall"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="top|end"
+                        android:text="DVB" />
+
+                    <TextView
+                        android:id="@+id/btnMenu"
+                        style="@style/RemoteRoundSmall"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="bottom|start"
+                        android:text="MENU"
+                        android:textSize="8.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnExit"
+                        style="@style/RemoteRoundSmall"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="bottom|end"
+                        android:text="EXIT"
+                        android:textSize="9sp" />
+
+                    <!-- Outer D-Pad Ring -->
+                    <FrameLayout
+                        android:layout_width="148dp"
+                        android:layout_height="148dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_dpad_ring">
+
+                        <TextView
+                            android:id="@+id/btnUp"
+                            android:layout_width="64dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="top|center_horizontal"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center"
+                            android:text="▲
+PR+"
+                            android:textColor="@color/text_white"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnDown"
+                            android:layout_width="64dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:layout_marginBottom="4dp"
+                            android:gravity="center"
+                            android:text="PR-
+▼"
+                            android:textColor="@color/text_white"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnLeft"
+                            android:layout_width="40dp"
+                            android:layout_height="64dp"
+                            android:layout_gravity="center_vertical|start"
+                            android:layout_marginStart="4dp"
+                            android:gravity="center"
+                            android:text="◄"
+                            android:textColor="@color/text_white"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/btnRight"
+                            android:layout_width="40dp"
+                            android:layout_height="64dp"
+                            android:layout_gravity="center_vertical|end"
+                            android:layout_marginEnd="4dp"
+                            android:gravity="center"
+                            android:text="►"
+                            android:textColor="@color/text_white"
+                            android:textSize="14sp" />
+
+                        <!-- Center OK button -->
+                        <TextView
+                            android:id="@+id/btnOk"
+                            style="@style/RemoteRoundSmall"
+                            android:layout_width="68dp"
+                            android:layout_height="68dp"
+                            android:layout_gravity="center"
+                            android:text="OK"
+                            android:textSize="15sp" />
+                    </FrameLayout>
+                </FrameLayout>
+
+                <!-- 7. VOL rocker | APPS & Mouse | PAGE rocker -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="118dp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="16dp">
+
+                    <!-- VOL vertical rocker -->
+                    <LinearLayout
+                        android:layout_width="50dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_rocker_vertical"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+
+                        <TextView
+                            android:id="@+id/btnVolUp"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/text_white"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="VOL"
+                            android:textColor="@color/text_muted"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnVolDown"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="−"
+                            android:textColor="@color/text_white"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Center APPS + Mouse -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/btnApps"
+                            style="@style/RemoteRoundSmall"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginBottom="16dp"
+                            android:text="APPS"
+                            android:textSize="9.5sp" />
+
+                        <TextView
+                            android:id="@+id/btnMouse"
+                            style="@style/RemoteRoundSmall"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:text="🖱"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <!-- PAGE vertical rocker -->
+                    <LinearLayout
+                        android:layout_width="50dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_rocker_vertical"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+
+                        <TextView
+                            android:id="@+id/btnPageUp"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/text_white"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="PAGE"
+                            android:textColor="@color/text_muted"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnPageDown"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="−"
+                            android:textColor="@color/text_white"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 8. Numpad (4 x 3) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <!-- Row 1-2-3 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:id="@+id/btn1" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="1 @.." android:textSize="12sp" />
+                        <TextView android:id="@+id/btn2" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="2 ABC" android:textSize="12sp" />
+                        <TextView android:id="@+id/btn3" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="3 DEF" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- Row 4-5-6 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:id="@+id/btn4" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="4 GHI" android:textSize="12sp" />
+                        <TextView android:id="@+id/btn5" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="5 JKL" android:textSize="12sp" />
+                        <TextView android:id="@+id/btn6" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="6 MNO" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- Row 7-8-9 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:id="@+id/btn7" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="7 PQRS" android:textSize="11.5sp" />
+                        <TextView android:id="@+id/btn8" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="8 TUV" android:textSize="12sp" />
+                        <TextView android:id="@+id/btn9" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="9 WXYZ" android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <!-- Row FAV - 0 - Google -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:orientation="horizontal">
+                        <TextView android:id="@+id/btnFav" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="FAV" android:textSize="11.5sp" />
+                        <TextView android:id="@+id/btn0" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="0" android:textSize="15sp" />
+                        <TextView android:id="@+id/btnGoogle" style="@style/RemoteNumpadBtn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="Google" android:textSize="11.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 9. Bottom Brand Badge: MEGA PLUS -->
+                <LinearLayout
+                    android:layout_width="136dp"
+                    android:layout_height="34dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/bg_logo_badge"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MEGA"
+                        android:textColor="@color/text_white"
+                        android:textSize="15sp"
+                        android:textStyle="bold|italic" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:text="PLUS"
+                        android:textColor="#D1D5DB"
+                        android:textSize="8.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MegaPlusRemote" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/screen_bg</item>
+        <item name="android:navigationBarColor">@color/screen_bg</item>
+        <item name="android:windowBackground">@color/screen_bg</item>
+    </style>
+
+    <style name="RemoteBtnBase">
+        <item name="android:background">@drawable/bg_btn_pill</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:padding">2dp</item>
+    </style>
+
+    <style name="RemoteRoundSmall" parent="RemoteBtnBase">
+        <item name="android:background">@drawable/bg_btn_round</item>
+        <item name="android:textSize">9.5sp</item>
+    </style>
+
+    <style name="RemoteNumpadBtn" parent="RemoteBtnBase">
+        <item name="android:background">@drawable/bg_btn_numpad</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>
